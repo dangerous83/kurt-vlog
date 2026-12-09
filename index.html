@@ -235,6 +235,26 @@
   .card,.tile{box-shadow:0 4px 18px rgba(30,27,60,.025)}
   button:focus-visible,a:focus-visible,.chip:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
   input::placeholder,textarea::placeholder{color:var(--faint);opacity:1}
+
+  .editor-tools{padding:20px;border-bottom:1px solid var(--border);background:var(--surface)}
+  .editor-upload-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .upload-help{font-size:12.5px;color:var(--muted);line-height:1.6}
+  #editUploadMessage{margin-top:10px;overflow-wrap:anywhere}
+  #editUploadMessage:empty{display:none}
+  #editUploadMessage.error{color:var(--red)}
+  #editProgress{width:100%;height:8px;accent-color:var(--accent);margin-top:14px}
+  .editor-tools details{margin-top:14px}
+  .editor-tools summary{font-size:13px;font-weight:650;color:var(--accent);cursor:pointer}
+  .video-link-form{display:grid;gap:8px;margin-top:14px}
+  .video-link-form label{font-size:12.5px;font-weight:650}
+  .video-link-form input{width:100%;min-width:0;border:1px solid var(--border-2);border-radius:10px;padding:10px 12px;background:var(--bg-2);color:var(--text);font:inherit;font-size:13px}
+  .video-link-form input:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .video-link-form button{justify-self:start}
+  .player-shell iframe{width:100%;height:100%;border:0}
+  .linked-video{display:grid;place-items:center;gap:12px;text-align:center;padding:24px;color:var(--muted)}
+  .linked-video a{color:var(--accent);font-weight:650}
+  .video-info .vm{overflow-wrap:anywhere}
+
 </style>
 </head>
 <body>
@@ -310,7 +330,7 @@
         <div class="hero">
           <span class="eyebrow">● Private studio</span>
           <h2>Welcome back, Kurt 👋</h2>
-          <p>Send raw footage to your editor, review the finished cut, and sign off — all in one dark, distraction-free workspace.</p>
+          <p>Send raw footage to your editor, review the finished cut, and sign off — all in one bright, organized workspace.</p>
           <div class="hero-actions">
             <button class="btn btn-primary" data-go="raw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Upload Raw</button>
             <button class="btn btn-ghost" data-go="final"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Review Final</button>
@@ -360,13 +380,31 @@
         </div>
         <div class="final-grid">
           <div class="card">
+            <div class="editor-tools" id="editorTools" style="display:none">
+              <div class="editor-upload-row">
+                <button class="btn btn-primary btn-sm" id="loadEdit" type="button">Upload edited video</button>
+                <span class="upload-help">Video files up to 50 MB</span>
+                <input type="file" id="editInput" accept="video/*,.mp4,.mov,.avi,.mkv,.webm,.m4v" hidden />
+              </div>
+              <progress id="editProgress" max="100" value="0" hidden aria-label="Video upload progress"></progress>
+              <p id="editUploadMessage" class="upload-help" role="status" aria-live="polite"></p>
+              <details id="videoLinkDetails">
+                <summary>Use a video link for larger files</summary>
+                <form id="videoLinkForm" class="video-link-form">
+                  <label for="videoLinkUrl">Video link</label>
+                  <input id="videoLinkUrl" type="url" required placeholder="https://…" />
+                  <label for="videoLinkTitle">Video title</label>
+                  <input id="videoLinkTitle" type="text" maxlength="200" placeholder="Final cut" />
+                  <p class="upload-help">Paste a Google Drive, YouTube, Vimeo, Dropbox, or direct video link. Give Kurt access to the video in its host's sharing settings.</p>
+                  <button class="btn btn-ghost btn-sm" id="saveVideoLink" type="submit">Save video link</button>
+                </form>
+              </details>
+            </div>
             <div class="player-shell" id="videoShell">
               <div class="ph" id="videoPlaceholder">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
                 <div style="font-size:14px;font-weight:600;color:var(--muted)">Finished video goes here</div>
                 <div style="font-size:12.5px;margin-top:4px" id="editHint">Waiting for the editor's cut</div>
-                <button class="btn btn-ghost btn-sm" id="loadEdit" style="margin-top:14px;display:none">Upload edited video</button>
-                <input type="file" id="editInput" accept="video/*" hidden />
               </div>
             </div>
             <div class="video-info">
@@ -473,8 +511,9 @@
     $('avatar').textContent=role[0];
     $('meName').textContent=role==='Kurt'?'Kurt':'Editor';
     $('meRole').textContent=role==='Kurt'?'CEO · Owner':'Video Editor';
-    $('loadEdit').style.display = role==='Editor' ? 'inline-flex' : 'none';
-    $('editHint').textContent = role==='Editor' ? 'Upload your edited cut for Kurt to review' : 'Waiting for the editor’s cut';
+    $('editorTools').style.display = role==='Editor' ? 'block' : 'none';
+    var editHint=$('editHint');
+    if(editHint)editHint.textContent = role==='Editor' ? 'Upload your edited cut for Kurt to review' : 'Waiting for the editor’s cut';
   });
 
   // ---- feed ----
@@ -518,7 +557,7 @@
 
   function handleFiles(files){
     Array.prototype.forEach.call(files,function(f){
-      if(!f.type.startsWith('video/'))return;
+      if(!(f.type && f.type.startsWith('video/')) && !/\.(mp4|mov|avi|mkv|webm|m4v)$/i.test(f.name))return;
       var card=placeholderCard(f.name,f.size); gallery.prepend(card);
       if(!configured){
         var url=URL.createObjectURL(f);
@@ -526,38 +565,152 @@
         incRaw(); addFeed('raw','<b>'+esc(f.name)+'</b> uploaded (local)',null,true); return;
       }
       uploadVideo('raw',f).then(function(rec){ card.replaceWith(rawCard(rec)); })
-        .catch(function(err){ card.querySelector('.uploading').innerHTML='Upload failed'; console.error(err); });
+        .catch(function(err){ card.querySelector('.uploading').textContent=uploadError(err); console.error(err); });
     });
   }
 
-  function uploadVideo(kind,f){
-    var path = kind+'/'+Date.now()+'-'+f.name.replace(/[^\w.\-]+/g,'_');
-    return sb.storage.from(BUCKET).upload(path,f,{cacheControl:'3600',upsert:false}).then(function(res){
-      if(res.error) throw res.error;
-      var url = sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
-      return sb.from('files').insert({kind:kind,name:f.name,size:f.size,path:path,url:url}).select().single().then(function(r){
-        if(r.error) throw r.error; return r.data;
-      });
+  var MAX_UPLOAD_BYTES=50*1024*1024;
+  function uploadError(err){
+    var message=(err && err.message)||String(err||'Unknown upload error');
+    if(/maximum allowed size|too large|exceeded|413/i.test(message)){
+      return 'This video exceeds the current 50 MB upload limit. Export a smaller review copy, or use a video link below.';
+    }
+    if(/row.level|policy|permission|unauthorized|403/i.test(message)){
+      return 'Storage permissions blocked this upload. '+message;
+    }
+    if(/fetch|network|offline/i.test(message)){
+      return 'The connection was interrupted. Check your internet connection and try again. '+message;
+    }
+    return message;
+  }
+  function uploadVideo(kind,f,onProgress){
+    if(!f.size)return Promise.reject(new Error('This file is empty. Choose an exported video.'));
+    if(f.size>MAX_UPLOAD_BYTES)return Promise.reject(new Error('The object exceeded the maximum allowed size'));
+    var objectPath = kind+'/'+crypto.randomUUID()+'-'+f.name.replace(/[^\w.\-]+/g,'_');
+    var contentType=f.type || (/\.mov$/i.test(f.name)?'video/quicktime':/\.webm$/i.test(f.name)?'video/webm':'video/mp4');
+    return new Promise(function(resolve,reject){
+      var xhr=new XMLHttpRequest();
+      var uploadUrl=SUPABASE_URL+'/storage/v1/object/'+BUCKET+'/'+objectPath.split('/').map(encodeURIComponent).join('/');
+      xhr.open('POST',uploadUrl);
+      xhr.setRequestHeader('apikey',SUPABASE_ANON_KEY);
+      xhr.setRequestHeader('Content-Type',contentType);
+      xhr.setRequestHeader('Cache-Control','max-age=3600');
+      xhr.timeout=30*60*1000;
+      xhr.upload.onprogress=function(event){if(event.lengthComputable && onProgress)onProgress(Math.round(event.loaded/event.total*100));};
+      xhr.onerror=function(){reject(new Error('Network error while uploading.'));};
+      xhr.ontimeout=function(){reject(new Error('The upload timed out. Check your connection and try again.'));};
+      xhr.onload=function(){
+        var response={};
+        try{response=JSON.parse(xhr.responseText||'{}');}catch(e){}
+        if(xhr.status<200 || xhr.status>=300){reject(new Error(response.message||response.error||('Upload failed (HTTP '+xhr.status+')')));return;}
+        var publicUrl=sb.storage.from(BUCKET).getPublicUrl(objectPath).data.publicUrl;
+        sb.from('files').insert({kind:kind,name:f.name,size:f.size,path:objectPath,url:publicUrl}).select().single().then(function(result){
+          if(result.error){reject(new Error('The video reached storage, but could not be saved to the review list: '+result.error.message));return;}
+          resolve(result.data);
+        }).catch(reject);
+      };
+      xhr.send(f);
     });
   }
   function incRaw(){rawCount++;$('statRaw').textContent=rawCount;$('badgeRaw').textContent=rawCount}
 
   // ---- edited / final ----
-  var editInput=$('editInput');
-  $('loadEdit').onclick=function(ev){ev.stopPropagation();editInput.click()};
-  editInput.onchange=function(){
-    var f=editInput.files[0]; if(!f)return;
-    if(!configured){ playEdited(URL.createObjectURL(f),f.name,f.size); addFeed('edited','<b>Editor</b> uploaded a new cut (local)',null,true); return; }
-    $('editMeta').textContent='Uploading edited cut…';
-    uploadVideo('edited',f).then(function(rec){ playEdited(rec.url,rec.name,rec.size); })
-      .catch(function(err){ $('editMeta').textContent='Upload failed — try again'; console.error(err); });
-  };
-  function playEdited(url,name,size){
-    $('videoShell').innerHTML='<video src="'+url+'" controls playsinline></video>';
-    $('editMeta').textContent=name+(size?' · '+fmtSize(size):'');
-    $('dashPreview').innerHTML='<video src="'+url+'" controls playsinline></video>';
-    hasEdited=true; $('statPending').textContent='1';
+  var editInput=$('editInput'), editorBusy=false, lastEditedKey=null;
+  function editorMessage(text,isError){
+    var message=$('editUploadMessage');message.textContent=text;message.classList.toggle('error',!!isError);
   }
+  function setEditorBusy(busy){
+    editorBusy=busy;
+    $('loadEdit').disabled=busy;$('saveVideoLink').disabled=busy;editInput.disabled=busy;
+    $('videoLinkUrl').disabled=busy;$('videoLinkTitle').disabled=busy;
+    $('loadEdit').textContent=busy?'Uploading…':(hasEdited?'Upload new version':'Upload edited video');
+    $('editProgress').hidden=!busy;
+    if(busy)$('editProgress').value=0;
+  }
+  $('loadEdit').onclick=function(){if(!editorBusy)editInput.click();};
+  editInput.onchange=function(){
+    var f=editInput.files[0];editInput.value='';if(!f || editorBusy)return;
+    if(!(f.type && f.type.startsWith('video/')) && !/\.(mp4|mov|avi|mkv|webm|m4v)$/i.test(f.name)){
+      editorMessage('Please choose a video file, such as MP4 or MOV.',true);return;
+    }
+    if(!f.size){editorMessage('This file is empty. Choose an exported video.',true);return;}
+    if(configured && f.size>MAX_UPLOAD_BYTES){
+      editorMessage(f.name+' is '+fmtSize(f.size)+'. The current upload limit is 50 MB. Use a video link below or export a smaller review copy.',true);
+      $('videoLinkDetails').open=true;return;
+    }
+    if(!configured){
+      playEdited(URL.createObjectURL(f),f.name,f.size);
+      editorMessage('Local preview only — this video has not been shared.',false);return;
+    }
+    setEditorBusy(true);editorMessage('Uploading '+f.name+'… 0%',false);
+    return uploadVideo('edited',f,function(percent){
+      $('editProgress').value=percent;
+      editorMessage(percent===100?'Saving video to the review list…':'Uploading '+f.name+'… '+percent+'%',false);
+    }).then(function(rec){
+      showEdited(rec);setStatus('pending');editorMessage('Video uploaded and ready for Kurt to review.',false);
+    }).catch(function(err){editorMessage(uploadError(err),true);console.error(err);})
+      .finally(function(){setEditorBusy(false);});
+  };
+  function parseVideoLink(value){
+    var url=new URL(value);
+    if(url.protocol!=='https:' || url.username || url.password)throw new Error('Use a valid HTTPS video link.');
+    return url;
+  }
+  function playerMarkup(value){
+    if(value.indexOf('blob:')===0)return '<video src="'+esc(value)+'" controls playsinline></video>';
+    var url;
+    try{url=parseVideoLink(value);}catch(e){return '<div class="linked-video">This video link is invalid.</div>';}
+    var host=url.hostname.toLowerCase(),embed=null,match=null;
+    if(host==='youtu.be')match=url.pathname.match(/^\/([a-zA-Z0-9_-]{11})$/);
+    if(host==='youtube.com' || host==='www.youtube.com' || host==='m.youtube.com'){
+      var videoId=url.searchParams.get('v')||url.pathname.split('/')[2];
+      if(/^[a-zA-Z0-9_-]{11}$/.test(videoId||''))match=[null,videoId];
+    }
+    if(match)embed='https://www.youtube-nocookie.com/embed/'+match[1];
+    if(host==='drive.google.com'){
+      var driveMatch=url.pathname.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+      var driveId=driveMatch?driveMatch[1]:url.searchParams.get('id');
+      if(/^[a-zA-Z0-9_-]+$/.test(driveId||''))embed='https://drive.google.com/file/d/'+driveId+'/preview';
+    }
+    if(host==='vimeo.com' || host==='www.vimeo.com'){
+      var vimeoMatch=url.pathname.match(/^\/(\d+)(?:\/([a-zA-Z0-9]+))?\/?$/);
+      if(vimeoMatch)embed='https://player.vimeo.com/video/'+vimeoMatch[1]+(vimeoMatch[2]?'?h='+vimeoMatch[2]:'');
+    }
+    if(embed)return '<iframe src="'+esc(embed)+'" title="Final video preview" allow="fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+    if(host==='dropbox.com' || host==='www.dropbox.com'){url.searchParams.delete('dl');url.searchParams.set('raw','1');}
+    if(/\.(mp4|mov|webm|m4v)(?:$|\?)/i.test(url.pathname) || url.pathname.indexOf('/storage/v1/object/public/')!==-1 || /(^|\.)dropbox\.com$/.test(host)){
+      return '<video src="'+esc(url.href)+'" controls playsinline></video>';
+    }
+    return '<div class="linked-video"><div>Open the hosted video to review this cut.</div><a href="'+esc(url.href)+'" target="_blank" rel="noopener noreferrer">Open video ↗</a></div>';
+  }
+  function showEdited(rec){
+    var key=rec.id||rec.path||rec.url;
+    if(lastEditedKey===key)return;
+    lastEditedKey=key;playEdited(rec.url,rec.name,rec.size);
+    addFeed('edited','<b>Editor</b> added a new final cut',rec.created_at,true);
+  }
+  function playEdited(url,name,size){
+    $('videoShell').innerHTML=playerMarkup(url);
+    $('dashPreview').innerHTML=playerMarkup(url);
+    $('editMeta').textContent=name+(size?' · '+fmtSize(size):'');
+    hasEdited=true;$('statPending').textContent='1';
+    if(!editorBusy)$('loadEdit').textContent='Upload new version';
+  }
+  $('videoLinkForm').onsubmit=function(event){
+    event.preventDefault();if(editorBusy)return;
+    var videoUrl;
+    try{videoUrl=parseVideoLink($('videoLinkUrl').value.trim()).href;}
+    catch(err){editorMessage('Enter a valid HTTPS video link.',true);return;}
+    var title=$('videoLinkTitle').value.trim()||"Kurt's Vlog — Final Cut";
+    if(!configured){playEdited(videoUrl,title,0);editorMessage('Local preview only — this link has not been shared.',false);return;}
+    setEditorBusy(true);$('loadEdit').textContent='Saving…';editorMessage('Saving video link…',false);
+    sb.from('files').insert({kind:'edited',name:title,size:0,path:'links/'+crypto.randomUUID(),url:videoUrl}).select().single().then(function(result){
+      if(result.error)throw result.error;
+      showEdited(result.data);setStatus('pending');$('videoLinkForm').reset();
+      editorMessage('Video link saved and ready for Kurt to review.',false);
+    }).catch(function(err){editorMessage('Could not save this link: '+uploadError(err),true);})
+      .finally(function(){setEditorBusy(false);});
+  };
 
   // ---- tags + comments ----
   var selTags=new Set();
@@ -611,7 +764,7 @@
         if(f.kind==='raw'){ gallery.prepend(rawCard(f)); incRaw(); addFeed('raw','<b>'+esc(f.name)+'</b> added to raw footage',f.created_at,false); }
         else edited=f;
       });
-      if(edited){ playEdited(edited.url,edited.name,edited.size); addFeed('edited','<b>Editor</b> uploaded the final cut',edited.created_at,false); }
+      if(edited){ showEdited(edited); }
     });
     sb.from('comments').select('*').order('created_at',{ascending:false}).then(function(r){
       if(r.error){console.error(r.error);return;}
@@ -624,7 +777,7 @@
     sb.channel('rt-files').on('postgres_changes',{event:'INSERT',schema:'public',table:'files'},function(p){
       var f=p.new;
       if(f.kind==='raw'){ gallery.prepend(rawCard(f)); incRaw(); addFeed('raw','<b>'+esc(f.name)+'</b> added to raw footage',f.created_at,true); }
-      else { playEdited(f.url,f.name,f.size); addFeed('edited','<b>Editor</b> uploaded the final cut',f.created_at,true); }
+      else { showEdited(f); }
     }).subscribe();
     sb.channel('rt-comments').on('postgres_changes',{event:'INSERT',schema:'public',table:'comments'},function(p){
       renderComment(p.new,true); bumpNotes(); addFeed('note','<b>'+esc(p.new.author||'Kurt')+'</b> left feedback',p.new.created_at,true);
