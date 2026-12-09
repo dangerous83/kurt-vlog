@@ -213,9 +213,41 @@
   .menu-btn svg{width:18px;height:18px}
   .scrim{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:55}
   .scrim.show{display:block}
+
+  /* login gate */
+  .lock-screen{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;
+    background:
+      radial-gradient(800px 420px at 70% -10%, rgba(109,108,245,.18), transparent 60%),
+      radial-gradient(600px 360px at 10% 110%, rgba(34,211,238,.08), transparent 60%),
+      var(--bg);}
+  .lock-screen.hidden{display:none}
+  .lock-card{width:100%;max-width:370px;background:var(--surface);border:1px solid var(--border-2);border-radius:20px;padding:36px 30px;text-align:center;box-shadow:var(--shadow)}
+  .lock-logo{width:56px;height:56px;border-radius:15px;margin:0 auto 18px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;box-shadow:0 0 28px var(--accent-glow)}
+  .lock-logo svg{width:27px;height:27px}
+  .lock-card h1{font-size:22px;font-weight:800;letter-spacing:-.4px}
+  .lock-card p{color:var(--muted);font-size:13.5px;margin:7px 0 22px}
+  .lock-card input{width:100%;background:var(--bg-2);border:1px solid var(--border-2);border-radius:12px;color:var(--text);font:inherit;font-size:15px;padding:13px 15px;text-align:center}
+  .lock-card input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+  .lock-card .btn{width:100%;justify-content:center;margin-top:14px}
+  .lock-err{color:#fca5a5;font-size:13px;margin-top:14px;display:none}
+  .lock-err.show{display:block}
+  .lock-foot{color:var(--faint);font-size:11.5px;margin-top:18px}
 </style>
 </head>
 <body>
+
+<div class="lock-screen" id="lockScreen">
+  <div class="lock-card">
+    <div class="lock-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+    <h1>Kurt Studio</h1>
+    <p>Enter the studio password to continue</p>
+    <input type="password" id="lockInput" placeholder="Password" autocomplete="current-password" />
+    <button class="btn btn-primary" id="lockBtn">Unlock</button>
+    <div class="lock-err" id="lockErr">Incorrect password — try again</div>
+    <div class="lock-foot">Private workspace · authorized access only</div>
+  </div>
+</div>
+
 <div class="app">
 
   <aside class="sidebar" id="sidebar">
@@ -249,6 +281,10 @@
         <button data-role="Kurt" class="on">Kurt (CEO)</button>
         <button data-role="Editor">Editor</button>
       </div>
+      <button class="btn btn-ghost btn-sm" id="lockOut" style="width:100%;justify-content:center;margin-top:10px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg>
+        Lock / Sign out
+      </button>
     </div>
   </aside>
 
@@ -362,6 +398,31 @@
   </div>
 </div>
 
+<script>
+(function(){
+  // Shared-password gate (deterrent, not a vault). Change the password by replacing
+  // the hash below with the SHA-256 of your new password.
+  var PASS_HASH="503d1c50906dec2776b292512f996e0e854a97d6b382d5b0bbb55875bdd52bbb";
+  var KEY="kv_unlocked";
+  var screen=document.getElementById('lockScreen');
+  var input=document.getElementById('lockInput');
+  var err=document.getElementById('lockErr');
+  function unlock(){screen.classList.add('hidden')}
+  if(localStorage.getItem(KEY)==="1"){ unlock(); }
+  else { setTimeout(function(){input&&input.focus()},100); }
+  function sha(s){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return x.toString(16).padStart(2,'0')}).join('')})}
+  function attempt(){
+    sha(input.value).then(function(h){
+      if(h===PASS_HASH){ localStorage.setItem(KEY,"1"); unlock(); }
+      else { err.classList.add('show'); input.value=''; input.focus(); setTimeout(function(){err.classList.remove('show')},2200); }
+    });
+  }
+  document.getElementById('lockBtn').onclick=attempt;
+  input.addEventListener('keydown',function(e){ if(e.key==='Enter') attempt(); });
+  var out=document.getElementById('lockOut');
+  if(out) out.onclick=function(){ localStorage.removeItem(KEY); location.reload(); };
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
