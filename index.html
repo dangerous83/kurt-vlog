@@ -32,8 +32,8 @@
     background:#ffffff;
     border-right:1px solid var(--border);display:flex;flex-direction:column;padding:22px 16px;
   }
-  .brand{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:4px 8px 22px}
-  .brand-logo{display:block;width:100%;height:auto;object-fit:contain}
+  .brand{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:4px 8px 18px}
+  .brand-logo{display:block;width:136px;max-width:100%;height:auto;object-fit:contain}
   .brand small{display:block;font-size:11px;color:var(--muted);font-weight:500;letter-spacing:.4px}
   .nav{display:flex;flex-direction:column;gap:4px;margin-top:6px}
   .nav-label{font-size:10.5px;text-transform:uppercase;letter-spacing:1.3px;color:var(--faint);padding:14px 10px 6px;font-weight:700}
@@ -223,7 +223,7 @@
       var(--bg);}
   .lock-screen.hidden{display:none}
   .lock-card{width:100%;max-width:370px;background:var(--surface);border:1px solid var(--border-2);border-radius:20px;padding:36px 30px;text-align:center;box-shadow:var(--shadow)}
-  .lock-brand{display:block;width:100%;max-width:260px;height:auto;object-fit:contain;margin:0 auto 26px}
+  .lock-brand{display:block;width:100%;max-width:180px;height:auto;object-fit:contain;margin:0 auto 22px}
   .lock-card h1{font-size:22px;font-weight:800;letter-spacing:-.4px}
   .lock-card p{color:var(--muted);font-size:13.5px;margin:7px 0 22px}
   .lock-card input{width:100%;background:var(--bg-2);border:1px solid var(--border-2);border-radius:12px;color:var(--text);font:inherit;font-size:15px;padding:13px 15px;text-align:center}
@@ -255,6 +255,82 @@
   .linked-video a{color:var(--accent);font-weight:650}
   .video-info .vm{overflow-wrap:anywhere}
 
+
+  .topbar-main{display:flex;align-items:center;gap:14px;min-width:0}
+  .page-heading,.card,.tile,.grid-2>*,.final-grid>*,.video-info>div{min-width:0}
+  .sidebar-close{display:none}
+  .sidebar-close svg{width:18px;height:18px}
+  .gallery{grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr))}
+  .video-info .vt{overflow-wrap:anywhere}
+  @media(max-width:980px){
+    .grid-2,.final-grid{grid-template-columns:minmax(0,1fr)}
+  }
+  @media(max-width:720px){
+    body.nav-open{overflow:hidden}
+    .app{width:100%;min-height:100dvh}
+    .sidebar{left:0;top:0;width:min(280px,calc(100vw - 32px));height:100dvh;
+      transform:translateX(-100%);visibility:hidden;overflow-y:auto;overscroll-behavior:contain;
+      transition:transform .2s ease,visibility .2s; padding-top:max(20px,env(safe-area-inset-top))}
+    .sidebar.open{transform:translateX(0);visibility:visible}
+    .sidebar-close{display:grid;place-items:center;position:absolute;right:16px;top:16px;width:40px;height:40px;
+      border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);cursor:pointer}
+    .brand-logo{width:126px}
+    .brand{padding-right:46px}
+    .side-foot{padding-bottom:env(safe-area-inset-bottom)}
+    .nav a,.role-switch button{min-height:44px}
+    .topbar{height:auto;min-height:70px;gap:10px;padding:12px 16px}
+    .topbar-main{flex:1;gap:10px}
+    .menu-btn{flex-shrink:0;width:44px;height:44px}
+    .page-heading{flex:1}
+    .topbar h1{font-size:18px;line-height:1.3}
+    .topbar .crumb{font-size:11px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .conn{flex-shrink:0;gap:6px;padding:6px 8px;font-size:11px;white-space:nowrap}
+    .main{padding:20px 16px max(32px,env(safe-area-inset-bottom))}
+    .hero{padding:24px 20px;margin-bottom:20px}
+    .hero h2{font-size:26px;line-height:1.2}
+    .hero p{font-size:14px;line-height:1.6}
+    .stats{gap:10px;margin-bottom:20px;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .tile{padding:16px}
+    .tile .n{font-size:25px}
+    .tile .l{font-size:12px}
+    .grid-2,.final-grid{gap:16px}
+    .section-head h2{font-size:21px}
+    .section-head .sub{font-size:13px}
+    .card .hd,.card .bd,.editor-tools,.video-info{padding:16px}
+    .card .hd{gap:10px}
+    .card .hd h3{font-size:14px}
+    .approve-row{padding:0 16px 16px;gap:10px}
+    .dropzone{padding:30px 18px}
+    .dropzone h3{font-size:16px}
+    .gallery{gap:14px}
+    .btn{min-height:44px}
+    .chip{min-height:44px;display:inline-flex;align-items:center}
+    textarea,.video-link-form input,.lock-card input{font-size:16px}
+    .thread{max-height:none}
+    .cmt-body{min-width:0}
+    .cmt-body .txt{overflow-wrap:anywhere}
+    .lock-screen{padding:20px;overflow-y:auto}
+    .lock-card{padding:28px 24px}
+    .lock-brand{max-width:160px}
+  }
+  @media(max-width:480px){
+    .hero-actions{flex-direction:column;gap:10px}
+    .hero-actions .btn{justify-content:center;width:100%}
+    .approve-row{flex-direction:column}
+    .editor-upload-row{align-items:stretch;gap:8px}
+    .editor-upload-row .btn{width:100%;justify-content:center}
+    .video-link-form button{justify-self:stretch;justify-content:center}
+    .section-head{align-items:stretch}
+    #rawUploadBtn{width:100%;justify-content:center}
+    .video-info{align-items:flex-start}
+    .quick-tags{gap:6px}
+    .chip{font-size:12px;padding:8px 10px}
+    .cmt{gap:8px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .sidebar{transition:none}
+  }
+
 </style>
 </head>
 <body>
@@ -273,7 +349,10 @@
 
 <div class="app">
 
-  <aside class="sidebar" id="sidebar">
+  <aside class="sidebar" id="sidebar" aria-label="Studio navigation">
+    <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Close navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
     <div class="brand">
       <img class="brand-logo" src="assets/kurt-logo.svg" alt="Kurt — Sets the Record" width="1495" height="633" />
       <small>Vlog Review &amp; Approval</small>
@@ -315,9 +394,9 @@
 
   <div class="content">
     <header class="topbar">
-      <div style="display:flex;align-items:center;gap:14px">
-        <div class="menu-btn" id="menuBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></div>
-        <div><h1 id="pageTitle">Dashboard</h1><div class="crumb" id="pageCrumb">Overview of your vlog project</div></div>
+      <div class="topbar-main">
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+        <div class="page-heading"><h1 id="pageTitle">Dashboard</h1><div class="crumb" id="pageCrumb">Overview of your vlog project</div></div>
       </div>
       <div class="conn"><span class="dot" id="connDot"></span> <span id="connText">Connecting…</span></div>
     </header>
@@ -500,9 +579,20 @@
   document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){nav(b.dataset.go)}});
 
   // mobile sidebar
-  function openSidebar(){$('sidebar').classList.add('open');$('scrim').classList.add('show')}
-  function closeSidebar(){$('sidebar').classList.remove('open');$('scrim').classList.remove('show')}
-  $('menuBtn').onclick=openSidebar; $('scrim').onclick=closeSidebar;
+  function openSidebar(){
+    $('sidebar').classList.add('open');$('scrim').classList.add('show');
+    document.body.classList.add('nav-open');$('menuBtn').setAttribute('aria-expanded','true');
+    $('sidebarClose').focus();
+  }
+  function closeSidebar(){
+    var wasOpen=$('sidebar').classList.contains('open');
+    $('sidebar').classList.remove('open');$('scrim').classList.remove('show');
+    document.body.classList.remove('nav-open');$('menuBtn').setAttribute('aria-expanded','false');
+    if(wasOpen && window.matchMedia('(max-width:720px)').matches)$('menuBtn').focus();
+  }
+  $('menuBtn').onclick=openSidebar;$('scrim').onclick=closeSidebar;$('sidebarClose').onclick=closeSidebar;
+  document.addEventListener('keydown',function(event){if(event.key==='Escape')closeSidebar();});
+  window.matchMedia('(max-width:720px)').addEventListener('change',closeSidebar);
 
   // role
   $('roleSwitch').addEventListener('click',function(ev){
