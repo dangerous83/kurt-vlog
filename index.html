@@ -4,13 +4,15 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Kurt Studio — Vlog Review Platform</title>
+<meta name="theme-color" content="#ffffff" />
+<link rel="icon" type="image/svg+xml" href="assets/kurt-favicon.svg" />
 <style>
   :root{
-    --bg:#070809;--bg-2:#0d0f13;--surface:#121419;--surface-2:#181b22;--surface-3:#1e222b;
-    --border:#23272f;--border-2:#30353f;--text:#eef0f4;--muted:#8b93a3;--faint:#565e6d;
-    --accent:#6d6cf5;--accent-2:#9b8cff;--accent-glow:rgba(109,108,245,.35);
-    --cyan:#22d3ee;--green:#22c55e;--green-dim:rgba(34,197,94,.14);--amber:#f59e0b;--red:#ef4444;
-    --radius:16px;--shadow:0 16px 50px rgba(0,0,0,.55);
+    --bg:#f8f9fc;--bg-2:#f5f6fa;--surface:#ffffff;--surface-2:#f4f2f9;--surface-3:#eeebf5;
+    --border:#e5e7ef;--border-2:#d7dbe5;--text:#202032;--muted:#626579;--faint:#6c7082;
+    --accent:#7c3aed;--accent-2:#6d28d9;--accent-glow:rgba(124,58,237,.15);
+    --cyan:#0e7490;--green:#15803d;--green-dim:rgba(34,197,94,.10);--amber:#925c07;--red:#b91c1c;
+    --radius:16px;--shadow:0 16px 50px rgba(30,27,60,.08);color-scheme:light;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
@@ -27,12 +29,11 @@
   /* SIDEBAR */
   .sidebar{
     width:248px;flex-shrink:0;position:sticky;top:0;height:100vh;
-    background:linear-gradient(180deg,#0c0e12,#090a0d);
+    background:#ffffff;
     border-right:1px solid var(--border);display:flex;flex-direction:column;padding:22px 16px;
   }
-  .brand{display:flex;align-items:center;gap:11px;padding:4px 8px 22px;font-weight:700}
-  .logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;box-shadow:0 0 26px var(--accent-glow)}
-  .logo svg{width:20px;height:20px}
+  .brand{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:4px 8px 22px}
+  .brand-logo{display:block;width:100%;height:auto;object-fit:contain}
   .brand small{display:block;font-size:11px;color:var(--muted);font-weight:500;letter-spacing:.4px}
   .nav{display:flex;flex-direction:column;gap:4px;margin-top:6px}
   .nav-label{font-size:10.5px;text-transform:uppercase;letter-spacing:1.3px;color:var(--faint);padding:14px 10px 6px;font-weight:700}
@@ -42,7 +43,7 @@
   }
   .nav a svg{width:19px;height:19px;flex-shrink:0}
   .nav a:hover{background:var(--surface);color:var(--text)}
-  .nav a.active{background:linear-gradient(135deg,rgba(109,108,245,.18),rgba(155,140,255,.08));color:#fff}
+  .nav a.active{background:linear-gradient(135deg,rgba(124,58,237,.06),rgba(155,140,255,.08));color:var(--accent)}
   .nav a.active::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:999px;background:linear-gradient(180deg,var(--accent),var(--accent-2))}
   .nav a .badge{margin-left:auto;background:var(--surface-3);color:var(--muted);font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;min-width:22px;text-align:center}
   .nav a.active .badge{background:var(--accent);color:#fff}
@@ -61,7 +62,7 @@
   .topbar{
     position:sticky;top:0;z-index:20;height:70px;display:flex;align-items:center;justify-content:space-between;
     padding:0 32px;border-bottom:1px solid var(--border);
-    background:rgba(7,8,9,.72);backdrop-filter:blur(14px);
+    background:rgba(255,255,255,.92);backdrop-filter:blur(14px);
   }
   .topbar h1{font-size:20px;font-weight:750;letter-spacing:-.4px}
   .topbar .crumb{font-size:12.5px;color:var(--faint);margin-top:1px}
@@ -70,7 +71,7 @@
   .dot.off{background:var(--faint);box-shadow:none}
   .main{padding:28px 32px 60px;max-width:1240px;width:100%}
 
-  .banner{display:none;margin-bottom:22px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);color:#fcd77f;border-radius:12px;padding:12px 16px;font-size:13px}
+  .banner{display:none;margin-bottom:22px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);color:#854d0e;border-radius:12px;padding:12px 16px;font-size:13px}
   .banner.show{display:block}
 
   .view{display:none;animation:fade .3s ease}
@@ -81,9 +82,9 @@
   .hero{
     position:relative;overflow:hidden;border-radius:20px;padding:34px 34px;margin-bottom:26px;
     background:
-      radial-gradient(600px 240px at 90% -20%, rgba(109,108,245,.35), transparent 60%),
-      radial-gradient(500px 240px at 10% 120%, rgba(34,211,238,.14), transparent 60%),
-      linear-gradient(135deg,#15131f,#101218);
+      radial-gradient(600px 240px at 90% -20%, rgba(124,58,237,.09), transparent 60%),
+      radial-gradient(500px 240px at 10% 120%, rgba(34,211,238,.07), transparent 60%),
+      linear-gradient(135deg,#ffffff,#f7f2ff);
     border:1px solid var(--border-2);
   }
   .hero .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--accent-2);background:rgba(109,108,245,.12);border:1px solid rgba(109,108,245,.3);padding:5px 12px;border-radius:999px;font-weight:600}
@@ -108,7 +109,7 @@
   .tile .ic svg{width:20px;height:20px}
   .ic.v1{background:rgba(109,108,245,.14);color:var(--accent-2)}
   .ic.v2{background:rgba(245,158,11,.14);color:var(--amber)}
-  .ic.v3{background:rgba(34,211,238,.14);color:var(--cyan)}
+  .ic.v3{background:rgba(34,211,238,.07);color:var(--cyan)}
   .ic.v4{background:rgba(34,197,94,.14);color:var(--green)}
   .tile .n{font-size:28px;font-weight:800;letter-spacing:-.6px}
   .tile .l{font-size:12.5px;color:var(--muted);margin-top:3px}
@@ -139,7 +140,7 @@
   .gallery:empty::after{content:"No raw footage uploaded yet.";color:var(--faint);font-size:13.5px;grid-column:1/-1;padding:8px 2px}
   .vcard{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:.16s}
   .vcard:hover{border-color:var(--border-2);transform:translateY(-3px);box-shadow:var(--shadow)}
-  .vthumb{position:relative;aspect-ratio:16/9;background:#000;display:grid;place-items:center;overflow:hidden}
+  .vthumb{position:relative;aspect-ratio:16/9;background:var(--bg-2);display:grid;place-items:center;overflow:hidden}
   .vthumb video{width:100%;height:100%;object-fit:cover}
   .vthumb .play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.25)}
   .vthumb .play span{width:44px;height:44px;border-radius:50%;background:rgba(10,11,13,.7);border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;backdrop-filter:blur(4px)}
@@ -155,7 +156,7 @@
 
   /* final product */
   .final-grid{display:grid;grid-template-columns:1.7fr 1fr;gap:22px;align-items:start}
-  .player-shell{position:relative;background:#000;aspect-ratio:16/9;display:grid;place-items:center;border-radius:16px 16px 0 0;overflow:hidden}
+  .player-shell{position:relative;background:var(--bg-2);aspect-ratio:16/9;display:grid;place-items:center;border-radius:16px 16px 0 0;overflow:hidden}
   .player-shell video{width:100%;height:100%;object-fit:contain;background:#000}
   .ph{color:var(--faint);text-align:center;padding:22px}
   .ph svg{width:48px;height:48px;margin-bottom:10px;opacity:.5}
@@ -167,10 +168,10 @@
   .status-badge.approved{background:var(--green-dim);color:var(--green)}
   .status-badge.changes{background:rgba(239,68,68,.14);color:var(--red)}
   .approve-row{display:flex;gap:12px;padding:0 20px 20px}
-  .btn-approve{flex:1;justify-content:center;background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;box-shadow:0 8px 22px rgba(34,197,94,.22)}
+  .btn-approve{flex:1;justify-content:center;background:linear-gradient(135deg,#15803d,#166534);color:#fff;box-shadow:0 8px 22px rgba(34,197,94,.22)}
   .btn-approve:hover{transform:translateY(-2px)}
   .btn-reject{flex:1;justify-content:center;background:var(--surface-2);border:1px solid var(--border-2)}
-  .btn-reject:hover{border-color:var(--red);color:#fda4a4}
+  .btn-reject:hover{border-color:var(--red);color:var(--red)}
 
   .quick-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
   .chip{cursor:pointer;font-size:12.5px;padding:7px 13px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border-2);color:var(--muted);transition:.15s;user-select:none}
@@ -187,9 +188,9 @@
   .cmt-body .top{display:flex;align-items:center;gap:8px;margin-bottom:4px}
   .cmt-body .who{font-weight:650;font-size:13px}
   .cmt-body .when{color:var(--faint);font-size:11.5px}
-  .cmt-body .txt{font-size:13.5px;color:#d4d8e0}
+  .cmt-body .txt{font-size:13.5px;color:var(--text)}
   .cmt-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
-  .cmt-tags span{font-size:10.5px;padding:3px 8px;border-radius:999px;background:rgba(239,68,68,.12);color:#fca5a5;font-weight:600}
+  .cmt-tags span{font-size:10.5px;padding:3px 8px;border-radius:999px;background:rgba(239,68,68,.12);color:var(--red);font-weight:600}
 
   /* activity feed */
   .feed{display:flex;flex-direction:column}
@@ -217,28 +218,30 @@
   /* login gate */
   .lock-screen{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;
     background:
-      radial-gradient(800px 420px at 70% -10%, rgba(109,108,245,.18), transparent 60%),
-      radial-gradient(600px 360px at 10% 110%, rgba(34,211,238,.08), transparent 60%),
+      radial-gradient(800px 420px at 70% -10%, rgba(124,58,237,.06), transparent 60%),
+      radial-gradient(600px 360px at 10% 110%, rgba(34,211,238,.04), transparent 60%),
       var(--bg);}
   .lock-screen.hidden{display:none}
   .lock-card{width:100%;max-width:370px;background:var(--surface);border:1px solid var(--border-2);border-radius:20px;padding:36px 30px;text-align:center;box-shadow:var(--shadow)}
-  .lock-logo{width:56px;height:56px;border-radius:15px;margin:0 auto 18px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;box-shadow:0 0 28px var(--accent-glow)}
-  .lock-logo svg{width:27px;height:27px}
+  .lock-brand{display:block;width:100%;max-width:260px;height:auto;object-fit:contain;margin:0 auto 26px}
   .lock-card h1{font-size:22px;font-weight:800;letter-spacing:-.4px}
   .lock-card p{color:var(--muted);font-size:13.5px;margin:7px 0 22px}
   .lock-card input{width:100%;background:var(--bg-2);border:1px solid var(--border-2);border-radius:12px;color:var(--text);font:inherit;font-size:15px;padding:13px 15px;text-align:center}
   .lock-card input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
   .lock-card .btn{width:100%;justify-content:center;margin-top:14px}
-  .lock-err{color:#fca5a5;font-size:13px;margin-top:14px;display:none}
+  .lock-err{color:var(--red);font-size:13px;margin-top:14px;display:none}
   .lock-err.show{display:block}
   .lock-foot{color:var(--faint);font-size:11.5px;margin-top:18px}
+  .card,.tile{box-shadow:0 4px 18px rgba(30,27,60,.025)}
+  button:focus-visible,a:focus-visible,.chip:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  input::placeholder,textarea::placeholder{color:var(--faint);opacity:1}
 </style>
 </head>
 <body>
 
 <div class="lock-screen" id="lockScreen">
   <div class="lock-card">
-    <div class="lock-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+    <img class="lock-brand" src="assets/kurt-logo.svg" alt="Kurt — Sets the Record" width="1495" height="633" />
     <h1>Kurt Studio</h1>
     <p>Enter the studio password to continue</p>
     <input type="password" id="lockInput" placeholder="Password" autocomplete="current-password" />
@@ -252,8 +255,8 @@
 
   <aside class="sidebar" id="sidebar">
     <div class="brand">
-      <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
-      <div>Kurt Studio<small>Vlog Review &amp; Approval</small></div>
+      <img class="brand-logo" src="assets/kurt-logo.svg" alt="Kurt — Sets the Record" width="1495" height="633" />
+      <small>Vlog Review &amp; Approval</small>
     </div>
 
     <nav class="nav">
