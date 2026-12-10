@@ -364,10 +364,6 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
                 <div style="font-size:14px;font-weight:600;color:var(--muted)">Finished video goes here</div>
                 <div style="font-size:12.5px;margin-top:4px" id="editHint">Waiting for the editor's cut</div>
-                <div id="editUrlWrap" style="display:none;margin-top:14px;width:100%;max-width:340px">
-                  <input type="url" id="editUrl" placeholder="Paste edited video link…" style="width:100%;background:var(--bg-2);border:1px solid var(--border-2);border-radius:10px;color:var(--text);font:inherit;font-size:14px;padding:11px 13px;text-align:center" />
-                  <button class="btn btn-ghost btn-sm" id="loadEdit" style="margin-top:10px">Save edited link</button>
-                </div>
               </div>
             </div>
             <div class="video-info">
@@ -377,6 +373,10 @@
             <div class="approve-row">
               <button class="btn btn-approve" id="btnApprove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Approve Final</button>
               <button class="btn btn-reject" id="btnReject">Request Changes</button>
+            </div>
+            <div class="approve-row" id="editorBar" style="display:none;padding-top:0;align-items:center">
+              <input type="url" id="editUrl" placeholder="Paste a new or updated edited link…" style="flex:1;background:var(--bg-2);border:1px solid var(--border-2);border-radius:11px;color:var(--text);font:inherit;font-size:14px;padding:11px 13px" />
+              <button class="btn btn-primary btn-sm" id="loadEdit" style="white-space:nowrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg> Add / replace cut</button>
             </div>
           </div>
 
@@ -474,7 +474,7 @@
     $('avatar').textContent=role[0];
     $('meName').textContent=role==='Kurt'?'Kurt':'Editor';
     $('meRole').textContent=role==='Kurt'?'CEO · Owner':'Video Editor';
-    $('editUrlWrap').style.display = role==='Editor' ? 'block' : 'none';
+    $('editorBar').style.display = role==='Editor' ? 'flex' : 'none';
     $('editHint').textContent = role==='Editor' ? 'Paste your edited cut link for Kurt to review' : 'Waiting for the editor’s cut';
   });
 
