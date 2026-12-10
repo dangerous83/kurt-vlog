@@ -3,573 +3,238 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Kurt Studio — Vlog Review Platform</title>
+<title>Kurt — Sets the Record</title>
+<link rel="icon" type="image/png" href="icon.png" />
+<link rel="apple-touch-icon" href="icon.png" />
 <style>
   :root{
-    --bg:#f4f6fa;--bg-2:#ffffff;--surface:#ffffff;--surface-2:#f3f5f9;--surface-3:#e9edf3;
-    --border:#e4e7ee;--border-2:#d2d7e0;--text:#1b1f27;--muted:#5c6470;--faint:#9aa2af;
-    --accent:#6d6cf5;--accent-2:#8b7bf7;--accent-glow:rgba(109,108,245,.26);
-    --cyan:#0891b2;--green:#16a34a;--green-dim:rgba(22,163,74,.12);--amber:#d97706;--red:#ef4444;
-    --radius:16px;--shadow:0 12px 34px rgba(30,41,79,.10);
+    --bg:#f6f5fb;--surface:#ffffff;--surface-2:#f3f1fa;--border:#e8e5f2;--border-2:#d9d4ea;
+    --text:#16141d;--muted:#625d72;--faint:#a29db3;
+    --accent:#7c2ae8;--accent-2:#a855f7;--accent-soft:rgba(124,42,232,.10);--accent-glow:rgba(124,42,232,.28);
+    --green:#16a34a;--red:#e11d48;
+    --radius:18px;--shadow:0 14px 40px rgba(40,20,90,.09);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%}
-  body{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,system-ui,sans-serif;
-    background:var(--bg);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased;
-  }
-  a{color:inherit}
-  ::-webkit-scrollbar{width:10px;height:10px}
-  ::-webkit-scrollbar-thumb{background:var(--border-2);border-radius:999px}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,system-ui,sans-serif;background:
+    radial-gradient(900px 420px at 85% -10%, rgba(168,85,247,.10), transparent 60%),
+    radial-gradient(700px 380px at -10% 0%, rgba(124,42,232,.06), transparent 55%), var(--bg);
+    color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 
-  .app{display:flex;min-height:100vh}
+  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+  .head{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .head img{height:42px;width:auto;display:block}
+  .chip-admin{display:none;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:6px 12px;border-radius:999px}
+  body.admin .chip-admin{display:inline-flex}
 
-  /* SIDEBAR */
-  .sidebar{
-    width:248px;flex-shrink:0;position:sticky;top:0;height:100vh;
-    background:linear-gradient(180deg,#ffffff,#fafbfd);
-    border-right:1px solid var(--border);display:flex;flex-direction:column;padding:22px 16px;
-  }
-  .brand{display:flex;align-items:center;gap:11px;padding:4px 8px 22px;font-weight:700}
-  .logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;box-shadow:0 0 26px var(--accent-glow)}
-  .logo svg{width:20px;height:20px}
-  .brand small{display:block;font-size:11px;color:var(--muted);font-weight:500;letter-spacing:.4px}
-  .nav{display:flex;flex-direction:column;gap:4px;margin-top:6px}
-  .nav-label{font-size:10.5px;text-transform:uppercase;letter-spacing:1.3px;color:var(--faint);padding:14px 10px 6px;font-weight:700}
-  .nav a{
-    display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:11px;
-    color:var(--muted);font-size:14px;font-weight:550;cursor:pointer;text-decoration:none;transition:.15s ease;position:relative;
-  }
-  .nav a svg{width:19px;height:19px;flex-shrink:0}
-  .nav a:hover{background:var(--surface);color:var(--text)}
-  .nav a.active{background:linear-gradient(135deg,rgba(109,108,245,.13),rgba(139,123,247,.06));color:var(--accent)}
-  .nav a.active::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:999px;background:linear-gradient(180deg,var(--accent),var(--accent-2))}
-  .nav a .badge{margin-left:auto;background:var(--surface-3);color:var(--muted);font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;min-width:22px;text-align:center}
-  .nav a.active .badge{background:var(--accent);color:#fff}
+  .hero{padding:42px 0 26px}
+  .hero h1{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.8px}
+  .hero h1 span{background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);font-size:16px;margin-top:6px}
 
-  .side-foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--border)}
-  .me{display:flex;align-items:center;gap:11px;padding:8px 6px}
-  .me .avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;font-weight:700;font-size:15px;color:#fff}
-  .me .nm{font-size:13.5px;font-weight:650;line-height:1.1}
-  .me .rl{font-size:11.5px;color:var(--muted)}
-  .role-switch{display:flex;background:var(--surface);border:1px solid var(--border-2);border-radius:10px;padding:3px;margin-top:10px}
-  .role-switch button{flex:1;appearance:none;border:none;background:none;color:var(--muted);font:inherit;font-size:12px;font-weight:650;padding:7px 0;border-radius:7px;cursor:pointer;transition:.15s}
-  .role-switch button.on{background:var(--accent);color:#fff}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
 
-  /* CONTENT */
-  .content{flex:1;min-width:0;display:flex;flex-direction:column}
-  .topbar{
-    position:sticky;top:0;z-index:20;height:70px;display:flex;align-items:center;justify-content:space-between;
-    padding:0 32px;border-bottom:1px solid var(--border);
-    background:rgba(255,255,255,.8);backdrop-filter:blur(14px);
-  }
-  .topbar h1{font-size:20px;font-weight:750;letter-spacing:-.4px}
-  .topbar .crumb{font-size:12.5px;color:var(--faint);margin-top:1px}
-  .conn{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:7px 13px;border-radius:999px}
-  .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
-  .dot.off{background:var(--faint);box-shadow:none}
-  .main{padding:28px 32px 60px;max-width:1240px;width:100%}
+  .admin-panel{display:none;margin-bottom:24px;padding:18px}
+  body.admin .admin-panel{display:block}
+  .admin-panel h3{font-size:15px;font-weight:750;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .form-row{display:flex;gap:12px;flex-wrap:wrap}
+  input,textarea{font:inherit;font-size:14px;color:var(--text);background:#fff;border:1px solid var(--border-2);border-radius:12px;padding:12px 14px}
+  input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+  .form-row input{flex:1;min-width:220px}
+  .btn{appearance:none;border:none;cursor:pointer;font:inherit;font-weight:650;font-size:14px;padding:12px 20px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.15s}
+  .btn svg{width:16px;height:16px}
+  .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;box-shadow:0 8px 22px var(--accent-glow)}
+  .btn-primary:hover{transform:translateY(-1px)}
+  .btn-ghost{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
+  .hint{font-size:12.5px;color:var(--faint);margin-top:10px}
 
-  .banner{display:none;margin-bottom:22px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);color:#fcd77f;border-radius:12px;padding:12px 16px;font-size:13px}
-  .banner.show{display:block}
+  .main-grid{display:grid;grid-template-columns:1.7fr 1fr;gap:24px;align-items:start}
+  @media(max-width:920px){.main-grid{grid-template-columns:1fr}}
+  .player{aspect-ratio:16/9;background:#0f0d16;display:grid;place-items:center}
+  .player iframe,.player video{width:100%;height:100%;border:0}
+  .empty{color:#8f89a3;text-align:center;padding:30px}
+  .empty img{width:64px;opacity:.85;margin-bottom:12px}
+  .now{padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .now .t{font-size:18px;font-weight:750}
+  .now .d{font-size:13px;color:var(--muted);margin-top:2px}
+  .badge-new{font-size:11.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:5px 11px;border-radius:999px}
 
-  .view{display:none;animation:fade .3s ease}
-  .view.active{display:block}
-  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .side{padding:18px 18px 16px}
+  .side h3{font-size:16px;font-weight:750}
+  .side .sub{font-size:13px;color:var(--muted);margin:2px 0 14px}
+  .side textarea{width:100%;min-height:84px;resize:vertical}
+  .side .btn{width:100%;margin-top:10px}
+  .thread{margin-top:16px;display:flex;flex-direction:column;gap:10px;max-height:360px;overflow:auto}
+  .thread:empty::after{content:"No comments yet — be the first!";font-size:13px;color:var(--faint)}
+  .cmt{display:flex;gap:10px}
+  .av{width:30px;height:30px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+  .cmt-b{flex:1;background:var(--surface-2);border-radius:12px;padding:9px 12px}
+  .cmt-b .w{font-size:12.5px;font-weight:700}
+  .cmt-b .w span{font-weight:500;color:var(--faint);margin-left:6px}
+  .cmt-b .x{font-size:13.5px;color:#3b3647;margin-top:2px;white-space:pre-wrap}
 
-  /* hero banner on dashboard */
-  .hero{
-    position:relative;overflow:hidden;border-radius:20px;padding:34px 34px;margin-bottom:26px;
-    background:
-      radial-gradient(600px 240px at 90% -20%, rgba(109,108,245,.20), transparent 60%),
-      radial-gradient(500px 240px at 10% 120%, rgba(34,211,238,.10), transparent 60%),
-      linear-gradient(135deg,#eef0ff,#eaf3ff);
-    border:1px solid var(--border);
-  }
-  .hero .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--accent-2);background:rgba(109,108,245,.12);border:1px solid rgba(109,108,245,.3);padding:5px 12px;border-radius:999px;font-weight:600}
-  .hero h2{font-size:30px;font-weight:800;letter-spacing:-.8px;margin:16px 0 6px}
-  .hero p{color:var(--muted);max-width:560px;font-size:15px}
-  .hero-actions{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
-
-  .btn{appearance:none;border:none;cursor:pointer;font:inherit;font-weight:600;padding:12px 20px;border-radius:12px;font-size:14px;display:inline-flex;align-items:center;gap:9px;transition:.16s ease;color:var(--text)}
-  .btn svg{width:17px;height:17px}
-  .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 8px 24px var(--accent-glow);color:#fff}
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px var(--accent-glow)}
-  .btn-ghost{background:var(--surface-2);border:1px solid var(--border-2)}
-  .btn-ghost:hover{border-color:var(--accent);background:var(--surface-3)}
-  .btn-sm{padding:9px 15px;font-size:13px;border-radius:10px}
-  .btn:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
-
-  /* stat tiles */
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:26px}
-  .tile{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;position:relative;overflow:hidden;transition:.16s}
-  .tile:hover{border-color:var(--border-2);transform:translateY(-2px)}
-  .tile .ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;margin-bottom:14px}
-  .tile .ic svg{width:20px;height:20px}
-  .ic.v1{background:rgba(109,108,245,.14);color:var(--accent-2)}
-  .ic.v2{background:rgba(245,158,11,.14);color:var(--amber)}
-  .ic.v3{background:rgba(34,211,238,.14);color:var(--cyan)}
-  .ic.v4{background:rgba(34,197,94,.14);color:var(--green)}
-  .tile .n{font-size:28px;font-weight:800;letter-spacing:-.6px}
-  .tile .l{font-size:12.5px;color:var(--muted);margin-top:3px}
-
-  .grid-2{display:grid;grid-template-columns:1.5fr 1fr;gap:20px}
-  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
-  .card .hd{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--border)}
-  .card .hd h3{font-size:15.5px;font-weight:700}
-  .card .hd .mini{font-size:12px;color:var(--faint)}
-  .card .bd{padding:20px}
-
-  /* section heads */
-  .section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px}
-  .section-head h2{font-size:22px;font-weight:750;letter-spacing:-.5px}
-  .section-head .sub{color:var(--muted);font-size:14px;margin-top:2px}
-
-  /* dropzone */
-  .dropzone{border:1.5px dashed var(--border-2);border-radius:var(--radius);background:var(--surface);padding:44px 24px;text-align:center;cursor:pointer;transition:.18s}
-  .dropzone:hover,.dropzone.drag{border-color:var(--accent);background:var(--surface-2);box-shadow:0 0 0 4px var(--accent-glow)}
-  .dz-ic{width:60px;height:60px;border-radius:16px;margin:0 auto 14px;background:var(--surface-2);border:1px solid var(--border-2);display:grid;place-items:center;color:var(--accent-2)}
-  .dz-ic svg{width:27px;height:27px}
-  .dropzone h3{font-size:17px;font-weight:650}
-  .dropzone p{color:var(--muted);font-size:13.5px;margin-top:6px}
-  .dropzone .formats{margin-top:12px;font-size:12px;color:var(--faint)}
-  .url-form{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
-  .url-form input{flex:1;min-width:200px;background:var(--bg-2);border:1px solid var(--border-2);border-radius:11px;color:var(--text);font:inherit;font-size:14px;padding:12px 14px}
-  .url-form input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
-  .player-shell iframe,.vthumb iframe{width:100%;height:100%;border:0}
-
-  /* raw gallery */
-  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin-top:22px}
-  .gallery:empty::after{content:"No raw footage uploaded yet.";color:var(--faint);font-size:13.5px;grid-column:1/-1;padding:8px 2px}
-  .vcard{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:.16s}
-  .vcard:hover{border-color:var(--border-2);transform:translateY(-3px);box-shadow:var(--shadow)}
-  .vthumb{position:relative;aspect-ratio:16/9;background:#000;display:grid;place-items:center;overflow:hidden}
-  .vthumb video{width:100%;height:100%;object-fit:cover}
-  .vthumb .play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.25)}
-  .vthumb .play span{width:44px;height:44px;border-radius:50%;background:rgba(10,11,13,.7);border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;backdrop-filter:blur(4px)}
-  .vthumb .play svg{width:18px;height:18px;color:#fff;margin-left:2px}
-  .vcard .meta{padding:13px 15px}
-  .vcard .fn{font-weight:650;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .vcard .fs{color:var(--muted);font-size:12px;margin-top:3px;display:flex;justify-content:space-between}
-  .vcard .up{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--accent-2);margin-top:9px;font-weight:600}
-  .vcard.ghost .vthumb{display:grid;place-items:center}
-  .uploading{display:flex;align-items:center;gap:6px}
-  .spin{width:14px;height:14px;border:2px solid var(--border-2);border-top-color:var(--accent);border-radius:50%;animation:sp .7s linear infinite}
-  @keyframes sp{to{transform:rotate(360deg)}}
-
-  /* final product */
-  .final-grid{display:grid;grid-template-columns:1.7fr 1fr;gap:22px;align-items:start}
-  .player-shell{position:relative;background:#000;aspect-ratio:16/9;display:grid;place-items:center;border-radius:16px 16px 0 0;overflow:hidden}
-  .player-shell video{width:100%;height:100%;object-fit:contain;background:#000}
-  .ph{color:var(--faint);text-align:center;padding:22px}
-  .ph svg{width:48px;height:48px;margin-bottom:10px;opacity:.5}
-  .video-info{padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-  .video-info .vt{font-weight:700;font-size:16px}
-  .video-info .vm{color:var(--muted);font-size:12.5px;margin-top:3px}
-  .status-badge{font-size:12px;font-weight:700;padding:7px 14px;border-radius:999px}
-  .status-badge.pending{background:rgba(245,158,11,.14);color:var(--amber)}
-  .status-badge.approved{background:var(--green-dim);color:var(--green)}
-  .status-badge.changes{background:rgba(239,68,68,.14);color:var(--red)}
-  .approve-row{display:flex;gap:12px;padding:0 20px 20px}
-  .btn-approve{flex:1;justify-content:center;background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;box-shadow:0 8px 22px rgba(34,197,94,.22)}
-  .btn-approve:hover{transform:translateY(-2px)}
-  .btn-reject{flex:1;justify-content:center;background:var(--surface-2);border:1px solid var(--border-2)}
-  .btn-reject:hover{border-color:var(--red);color:#fda4a4}
-
-  .quick-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-  .chip{cursor:pointer;font-size:12.5px;padding:7px 13px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border-2);color:var(--muted);transition:.15s;user-select:none}
-  .chip:hover{border-color:var(--accent);color:var(--text)}
-  .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
-  textarea{width:100%;resize:vertical;min-height:88px;background:var(--bg-2);border:1px solid var(--border-2);border-radius:11px;color:var(--text);font:inherit;font-size:14px;padding:12px 14px}
-  textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
-  .comment-send{margin-top:12px;width:100%;justify-content:center}
-  .thread{margin-top:18px;display:flex;flex-direction:column;gap:12px;max-height:420px;overflow:auto}
-  .thread:empty::after{content:"No feedback yet.";color:var(--faint);font-size:13px}
-  .cmt{display:flex;gap:11px}
-  .cmt .av{width:30px;height:30px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font-weight:700;font-size:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff}
-  .cmt-body{background:var(--surface-2);border:1px solid var(--border);border-radius:11px;padding:10px 13px;flex:1}
-  .cmt-body .top{display:flex;align-items:center;gap:8px;margin-bottom:4px}
-  .cmt-body .who{font-weight:650;font-size:13px}
-  .cmt-body .when{color:var(--faint);font-size:11.5px}
-  .cmt-body .txt{font-size:13.5px;color:#3a4049}
-  .cmt-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
-  .cmt-tags span{font-size:10.5px;padding:3px 8px;border-radius:999px;background:rgba(239,68,68,.12);color:#fca5a5;font-weight:600}
-
-  /* activity feed */
-  .feed{display:flex;flex-direction:column}
-  .feed:empty::after{content:"Nothing yet — activity will appear here.";color:var(--faint);font-size:13px}
-  .fitem{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
-  .fitem:last-child{border-bottom:none}
-  .fitem .fi{width:34px;height:34px;border-radius:9px;flex-shrink:0;display:grid;place-items:center;background:var(--surface-2);color:var(--accent-2);border:1px solid var(--border-2)}
-  .fitem .fi svg{width:16px;height:16px}
-  .fitem .ft{font-size:13.5px}
-  .fitem .ft b{font-weight:650}
-  .fitem .fw{font-size:11.5px;color:var(--faint);margin-top:2px}
-
-  @media(max-width:980px){.grid-2{grid-template-columns:1fr}.final-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:720px){
-    .sidebar{position:fixed;left:-260px;z-index:60;transition:left .25s ease;box-shadow:var(--shadow)}
-    .sidebar.open{left:0}
-    .menu-btn{display:grid!important}
-    .main{padding:20px 18px 50px}.topbar{padding:0 18px}
-  }
-  .menu-btn{display:none;width:38px;height:38px;border-radius:10px;background:var(--surface);border:1px solid var(--border-2);place-items:center;cursor:pointer;color:var(--text)}
-  .menu-btn svg{width:18px;height:18px}
-  .scrim{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:55}
-  .scrim.show{display:block}
-
-  /* login gate */
-  .lock-screen{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;
-    background:
-      radial-gradient(800px 420px at 70% -10%, rgba(109,108,245,.18), transparent 60%),
-      radial-gradient(600px 360px at 10% 110%, rgba(34,211,238,.08), transparent 60%),
-      var(--bg);}
-  .lock-screen.hidden{display:none}
-  .lock-card{width:100%;max-width:370px;background:var(--surface);border:1px solid var(--border-2);border-radius:20px;padding:36px 30px;text-align:center;box-shadow:var(--shadow)}
-  .lock-logo{width:56px;height:56px;border-radius:15px;margin:0 auto 18px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;box-shadow:0 0 28px var(--accent-glow)}
-  .lock-logo svg{width:27px;height:27px}
-  .lock-card h1{font-size:22px;font-weight:800;letter-spacing:-.4px}
-  .lock-card p{color:var(--muted);font-size:13.5px;margin:7px 0 22px}
-  .lock-card input{width:100%;background:var(--bg-2);border:1px solid var(--border-2);border-radius:12px;color:var(--text);font:inherit;font-size:15px;padding:13px 15px;text-align:center}
-  .lock-card input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
-  .lock-card .btn{width:100%;justify-content:center;margin-top:14px}
-  .lock-err{color:#fca5a5;font-size:13px;margin-top:14px;display:none}
-  .lock-err.show{display:block}
-  .lock-foot{color:var(--faint);font-size:11.5px;margin-top:18px}
+  .lib-head{display:flex;align-items:baseline;justify-content:space-between;margin:38px 0 14px}
+  .lib-head h2{font-size:21px;font-weight:800;letter-spacing:-.4px}
+  .lib-head span{font-size:13px;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin-bottom:60px}
+  .grid:empty::after{content:"Videos will appear here.";color:var(--faint);font-size:14px}
+  .vc{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;cursor:pointer;transition:.18s;position:relative}
+  .vc:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--border-2)}
+  .vc.active{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+  .thumb{aspect-ratio:16/9;background:linear-gradient(135deg,#1c1530,#3b1f6e);display:grid;place-items:center;position:relative;overflow:hidden}
+  .thumb img.th{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .playb{position:relative;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .playb svg{width:18px;height:18px;color:var(--accent);margin-left:3px}
+  .vc .m{padding:12px 14px}
+  .vc .m .n{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .vc .m .dt{font-size:12px;color:var(--muted);margin-top:2px}
+  .del{display:none;position:absolute;top:8px;right:8px;z-index:2;width:30px;height:30px;border-radius:9px;border:none;cursor:pointer;background:rgba(255,255,255,.92);color:var(--red);place-items:center}
+  .del svg{width:15px;height:15px}
+  body.admin .del{display:grid}
+  footer{text-align:center;color:var(--faint);font-size:12.5px;padding:0 0 34px}
 </style>
 </head>
 <body>
 
-<div class="app">
+<header>
+  <div class="wrap head">
+    <img src="logo.png" alt="Kurt — Sets the Record" />
+    <span class="chip-admin">Admin mode</span>
+  </div>
+</header>
 
-  <aside class="sidebar" id="sidebar">
-    <div class="brand">
-      <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
-      <div>Kurt Studio<small>Vlog Review &amp; Approval</small></div>
+<main class="wrap">
+  <section class="hero">
+    <h1>Hey Kurt, <span>your videos are ready</span> 🎬</h1>
+    <p>Press play on any video below. Leave a comment if you'd like any changes.</p>
+  </section>
+
+  <div class="card admin-panel">
+    <h3><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add a video for Kurt</h3>
+    <div class="form-row">
+      <input type="text" id="vTitle" placeholder="Video title — e.g. Opening Business in Dubai" />
+      <input type="url" id="vUrl" placeholder="Paste Google Drive link…" />
+      <button class="btn btn-primary" id="vAdd">Publish</button>
+    </div>
+    <div class="hint">Tip: in Google Drive set the file to “Anyone with the link can view” so Kurt can play it.</div>
+  </div>
+
+  <div class="main-grid">
+    <div class="card">
+      <div class="player" id="player">
+        <div class="empty"><img src="icon.png" alt="" /><div>No videos yet</div></div>
+      </div>
+      <div class="now">
+        <div><div class="t" id="nowTitle">Waiting for your first video</div><div class="d" id="nowDate"></div></div>
+        <span class="badge-new" id="nowBadge" style="display:none">Latest</span>
+      </div>
     </div>
 
-    <nav class="nav">
-      <div class="nav-label">Workspace</div>
-      <a data-view="dashboard" class="active">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
-        Dashboard
-      </a>
-      <a data-view="raw">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-        Raw Footage <span class="badge" id="badgeRaw">0</span>
-      </a>
-      <a data-view="final">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
-        Final Product
-      </a>
-    </nav>
-
-    <div class="side-foot">
-      <div class="me">
-        <div class="avatar" id="avatar">K</div>
-        <div><div class="nm" id="meName">Kurt</div><div class="rl" id="meRole">CEO · Owner</div></div>
-      </div>
-      <div class="role-switch" id="roleSwitch">
-        <button data-role="Kurt" class="on">Kurt (CEO)</button>
-        <button data-role="Editor">Editor</button>
-      </div>
-    </div>
-  </aside>
-
-  <div class="scrim" id="scrim"></div>
-
-  <div class="content">
-    <header class="topbar">
-      <div style="display:flex;align-items:center;gap:14px">
-        <div class="menu-btn" id="menuBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></div>
-        <div><h1 id="pageTitle">Dashboard</h1><div class="crumb" id="pageCrumb">Overview of your vlog project</div></div>
-      </div>
-      <div class="conn"><span class="dot" id="connDot"></span> <span id="connText">Connecting…</span></div>
-    </header>
-
-    <div class="main">
-      <div class="banner" id="cfgBanner"></div>
-
-      <!-- DASHBOARD -->
-      <section class="view active" id="view-dashboard">
-        <div class="hero">
-          <span class="eyebrow">● Private studio</span>
-          <h2>Welcome back, Kurt 👋</h2>
-          <p>Send raw footage to your editor, review the finished cut, and sign off — all in one clean, distraction-free workspace.</p>
-          <div class="hero-actions">
-            <button class="btn btn-primary" data-go="raw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Upload Raw</button>
-            <button class="btn btn-ghost" data-go="final"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Review Final</button>
-          </div>
-        </div>
-
-        <div class="stats">
-          <div class="tile"><div class="ic v1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div><div class="n" id="statRaw">0</div><div class="l">Raw files uploaded</div></div>
-          <div class="tile"><div class="ic v2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="n" id="statPending">0</div><div class="l">Awaiting approval</div></div>
-          <div class="tile"><div class="ic v3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div class="n" id="statNotes">0</div><div class="l">Feedback notes</div></div>
-          <div class="tile"><div class="ic v4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div class="n" id="statStatus" style="font-size:18px;margin-top:6px">Pending</div><div class="l">Final cut status</div></div>
-        </div>
-
-        <div class="grid-2">
-          <div class="card">
-            <div class="hd"><h3>Latest Final Cut</h3><button class="btn btn-ghost btn-sm" data-go="final">Open page</button></div>
-            <div class="player-shell" id="dashPreview" style="border-radius:0">
-              <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg><div style="font-size:13.5px;color:#aeb6c4">No edited cut yet</div></div>
-            </div>
-          </div>
-          <div class="card">
-            <div class="hd"><h3>Recent Activity</h3><span class="mini">live</span></div>
-            <div class="bd"><div class="feed" id="feed"></div></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- RAW FOOTAGE -->
-      <section class="view" id="view-raw">
-        <div class="section-head">
-          <div><h2>Raw Footage</h2><div class="sub">Paste a Google Drive link to each source clip — saved instantly and shared with the editor.</div></div>
-        </div>
-        <div class="url-form">
-          <input type="text" id="rawName" placeholder="Label (optional) — e.g. Intro take 2" />
-          <input type="url" id="rawUrl" placeholder="Paste Google Drive video link…" />
-          <button class="btn btn-primary" id="rawAddBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Save link</button>
-        </div>
-        <div class="gallery" id="gallery"></div>
-      </section>
-
-      <!-- FINAL PRODUCT -->
-      <section class="view" id="view-final">
-        <div class="section-head">
-          <div><h2>Final Product</h2><div class="sub">The editor's finished cut — review it, leave notes, and approve.</div></div>
-        </div>
-        <div class="final-grid">
-          <div class="card">
-            <div class="player-shell" id="videoShell">
-              <div class="ph" id="videoPlaceholder">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-                <div style="font-size:14px;font-weight:600;color:#aeb6c4">Finished video goes here</div>
-                <div style="font-size:12.5px;margin-top:4px" id="editHint">Waiting for the editor's cut</div>
-              </div>
-            </div>
-            <div class="video-info">
-              <div><div class="vt" id="editTitle">Kurt's Vlog — Final Cut</div><div class="vm" id="editMeta">Awaiting the editor's upload</div></div>
-              <span class="status-badge pending" id="statusBadge">Pending review</span>
-            </div>
-            <div class="approve-row">
-              <button class="btn btn-approve" id="btnApprove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Approve Final</button>
-              <button class="btn btn-reject" id="btnReject">Request Changes</button>
-            </div>
-            <div class="approve-row" id="editorBar" style="display:none;padding-top:0;align-items:center">
-              <input type="url" id="editUrl" placeholder="Paste a new or updated edited link…" style="flex:1;background:var(--bg-2);border:1px solid var(--border-2);border-radius:11px;color:var(--text);font:inherit;font-size:14px;padding:11px 13px" />
-              <button class="btn btn-primary btn-sm" id="loadEdit" style="white-space:nowrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg> Add / replace cut</button>
-            </div>
-          </div>
-
-          <div class="card"><div class="bd">
-            <h3 style="font-size:16px;font-weight:700;margin-bottom:4px">Leave Feedback</h3>
-            <div style="color:var(--muted);font-size:13px;margin-bottom:16px">Tag common issues or write a detailed note.</div>
-            <div class="quick-tags" id="quickTags">
-              <div class="chip" data-tag="Poor quality">Poor quality</div>
-              <div class="chip" data-tag="Lack of animation">Lack of animation</div>
-              <div class="chip" data-tag="Unclear caption">Unclear caption</div>
-              <div class="chip" data-tag="Audio issue">Audio issue</div>
-              <div class="chip" data-tag="Wrong cut/timing">Wrong cut / timing</div>
-              <div class="chip" data-tag="Color grading">Color grading</div>
-            </div>
-            <textarea id="commentText" placeholder="e.g. The caption at 0:42 is hard to read, and the intro feels flat — add a motion title."></textarea>
-            <button class="btn btn-primary comment-send" id="btnComment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Send Feedback</button>
-            <div class="thread" id="thread"></div>
-          </div></div>
-        </div>
-      </section>
-
+    <div class="card side">
+      <h3>Comments</h3>
+      <div class="sub" id="cmtSub">Share your thoughts on this video.</div>
+      <textarea id="cText" placeholder="e.g. Love it! Can we make the intro shorter?"></textarea>
+      <button class="btn btn-primary" id="cSend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Send comment</button>
+      <div class="thread" id="thread"></div>
     </div>
   </div>
-</div>
+
+  <div class="lib-head"><h2>All videos</h2><span id="count"></span></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>KURT · Sets the Record</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
-  var SUPABASE_URL="https://kvtnpezeuwmmwunwsxcy.supabase.co";
-  var SUPABASE_ANON_KEY="sb_publishable_BhaLGR3KGFGlcdXCC_BcXw_eKdoetbF";
-  var BUCKET="videos";
-  var configured = SUPABASE_URL.indexOf("__")===-1 && SUPABASE_ANON_KEY.indexOf("__")===-1;
-  var sb = (configured && window.supabase) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
-  if(configured && !sb) configured=false;
+  var sb=window.supabase.createClient("https://kvtnpezeuwmmwunwsxcy.supabase.co","sb_publishable_BhaLGR3KGFGlcdXCC_BcXw_eKdoetbF");
+  var qs=new URLSearchParams(location.search);
+  if(qs.get('admin')==='1') localStorage.setItem('kv_admin','1');
+  if(qs.get('admin')==='0') localStorage.removeItem('kv_admin');
+  var isAdmin=localStorage.getItem('kv_admin')==='1';
+  if(isAdmin) document.body.classList.add('admin');
+  var me=isAdmin?'Team':'Kurt';
 
-  var role="Kurt", notes=0, rawCount=0, hasEdited=false;
+  var videos=[], current=null;
   function $(id){return document.getElementById(id)}
   function esc(s){return (s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-  function fmtSize(b){if(!b)return '';if(b<1024)return b+' B';var u=['KB','MB','GB'],i=-1;do{b/=1024;i++}while(b>=1024&&i<u.length-1);return b.toFixed(1)+' '+u[i]}
-  function when(ts){var d=ts?new Date(ts):new Date();return d.toLocaleString([], {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}
+  function when(ts){return new Date(ts).toLocaleString([], {month:'short',day:'numeric',year:'numeric'})}
+  function driveId(u){var m=(u||'').match(/\/file\/d\/([^\/?]+)/)||(u||'').match(/[?&]id=([^&]+)/);return m?m[1]:null}
+  function embed(u){
+    var id=driveId(u);
+    if(id) return '<iframe src="https://drive.google.com/file/d/'+id+'/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>';
+    if(/\.(mp4|webm|ogg|mov|m4v)(\?|$)/i.test(u)) return '<video src="'+esc(u)+'" controls playsinline></video>';
+    return '<iframe src="'+esc(u)+'" allowfullscreen></iframe>';
+  }
+  function thumb(u){var id=driveId(u);return id?'https://drive.google.com/thumbnail?id='+id+'&sz=w640':null}
 
-  // connection pill
-  if(configured){ $('connDot').className='dot'; $('connText').textContent='Live · synced'; }
-  else{
-    $('connDot').className='dot off'; $('connText').textContent='Local preview';
-    var bn=$('cfgBanner'); bn.className='banner show';
-    bn.innerHTML='⚠️ Backend not connected yet — uploads and comments stay on this device only. Add the Supabase keys to sync everything between Kurt and the editor.';
+  function renderGrid(){
+    var g=$('grid'); g.innerHTML='';
+    $('count').textContent=videos.length?videos.length+' video'+(videos.length>1?'s':''):'';
+    videos.forEach(function(v){
+      var c=document.createElement('div'); c.className='vc'+(current&&current.id===v.id?' active':'');
+      var t=thumb(v.url);
+      c.innerHTML='<button class="del" title="Remove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>'+
+        '<div class="thumb">'+(t?'<img class="th" src="'+t+'" alt="" onerror="this.remove()">':'')+'<div class="playb"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></div></div>'+
+        '<div class="m"><div class="n">'+esc(v.name)+'</div><div class="dt">'+when(v.created_at)+'</div></div>';
+      c.onclick=function(){ select(v); window.scrollTo({top:0,behavior:'smooth'}); };
+      c.querySelector('.del').onclick=function(e){ e.stopPropagation(); if(confirm('Remove "'+v.name+'" from Kurt’s page?')) sb.from('files').delete().eq('id',v.id).then(load); };
+      g.appendChild(c);
+    });
   }
 
-  // ---- navigation ----
-  var titles={dashboard:['Dashboard','Overview of your vlog project'],raw:['Raw Footage','Kurt’s uploaded source clips'],final:['Final Product','Review & approve the finished cut']};
-  function nav(view){
-    document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('active',v.id==='view-'+view)});
-    document.querySelectorAll('.nav a').forEach(function(a){a.classList.toggle('active',a.dataset.view===view)});
-    $('pageTitle').textContent=titles[view][0]; $('pageCrumb').textContent=titles[view][1];
-    closeSidebar(); window.scrollTo({top:0,behavior:'smooth'});
-  }
-  document.querySelectorAll('.nav a').forEach(function(a){a.onclick=function(e){e.preventDefault();nav(a.dataset.view)}});
-  document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){nav(b.dataset.go)}});
-
-  // mobile sidebar
-  function openSidebar(){$('sidebar').classList.add('open');$('scrim').classList.add('show')}
-  function closeSidebar(){$('sidebar').classList.remove('open');$('scrim').classList.remove('show')}
-  $('menuBtn').onclick=openSidebar; $('scrim').onclick=closeSidebar;
-
-  // role
-  $('roleSwitch').addEventListener('click',function(ev){
-    var btn=ev.target.closest('button'); if(!btn)return; role=btn.dataset.role;
-    Array.prototype.forEach.call(this.children,function(c){c.classList.toggle('on',c===btn)});
-    $('avatar').textContent=role[0];
-    $('meName').textContent=role==='Kurt'?'Kurt':'Editor';
-    $('meRole').textContent=role==='Kurt'?'CEO · Owner':'Video Editor';
-    $('editorBar').style.display = role==='Editor' ? 'flex' : 'none';
-    $('editHint').textContent = role==='Editor' ? 'Paste your edited cut link for Kurt to review' : 'Waiting for the editor’s cut';
-  });
-
-  // ---- feed ----
-  function feedIcon(type){
-    if(type==='raw')return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>';
-    if(type==='edited')return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>';
-    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
-  }
-  function addFeed(type,html,ts,prepend){
-    var el=document.createElement('div');el.className='fitem';
-    el.innerHTML='<div class="fi">'+feedIcon(type)+'</div><div><div class="ft">'+html+'</div><div class="fw">'+when(ts)+'</div></div>';
-    var f=$('feed'); if(prepend) f.prepend(el); else f.appendChild(el);
-    while(f.children.length>8) f.removeChild(f.lastChild);
+  function select(v){
+    current=v;
+    if(!v){ return; }
+    $('player').innerHTML=embed(v.url);
+    $('nowTitle').textContent=v.name;
+    $('nowDate').textContent='Added '+when(v.created_at);
+    $('nowBadge').style.display=(videos[0]&&videos[0].id===v.id)?'inline-flex':'none';
+    $('cmtSub').textContent='About “'+v.name+'”';
+    renderGrid(); loadComments();
   }
 
-  // ---- raw footage (URL based) ----
-  var gallery=$('gallery');
-  function parseDrive(url){ var m=url.match(/\/file\/d\/([^\/?]+)/)||url.match(/[?&]id=([^&]+)/); return m?m[1]:null; }
-  function mediaEmbed(url){
-    var id=parseDrive(url);
-    if(id) return '<iframe src="https://drive.google.com/file/d/'+id+'/preview" allow="autoplay" allowfullscreen></iframe>';
-    if(/\.(mp4|webm|ogg|mov|m4v)(\?|$)/i.test(url)) return '<video src="'+esc(url)+'" controls playsinline></video>';
-    return '<iframe src="'+esc(url)+'" allowfullscreen></iframe>';
-  }
-  function rawCard(f){
-    var c=document.createElement('div');c.className='vcard';
-    c.innerHTML=
-      '<div class="vthumb"><div class="ph" style="padding:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="width:34px;height:34px;opacity:.6"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div><div class="play"><span><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></span></div></div>'+
-      '<div class="meta"><div class="fn">'+esc(f.name)+'</div><div class="fs"><span>Drive link</span><span>'+(f.created_at?when(f.created_at):'now')+'</span></div>'+
-      '<div class="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Ready for editor</div></div>';
-    if(f.url){ var th=c.querySelector('.vthumb'); th.style.cursor='pointer'; th.onclick=function(){window.open(f.url,'_blank','noopener')}; }
-    return c;
-  }
-  function incRaw(){rawCount++;$('statRaw').textContent=rawCount;$('badgeRaw').textContent=rawCount}
-  function addRawUrl(){
-    var url=$('rawUrl').value.trim();
-    if(!url){ var ri=$('rawUrl'); ri.focus(); ri.style.borderColor='var(--red)'; setTimeout(function(){ri.style.borderColor=''},900); return; }
-    var name=$('rawName').value.trim()||'Drive video';
-    $('rawUrl').value=''; $('rawName').value='';
-    if(!configured){ gallery.prepend(rawCard({name:name,url:url,created_at:new Date().toISOString()})); incRaw(); addFeed('raw','<b>'+esc(name)+'</b> link added (local)',null,true); return; }
-    sb.from('files').insert({kind:'raw',name:name,url:url,path:url,size:0}).then(function(r){ if(r.error){console.error(r.error); alert('Could not save link — check it and try again.');} });
-  }
-  $('rawAddBtn').onclick=addRawUrl;
-  $('rawUrl').addEventListener('keydown',function(e){ if(e.key==='Enter') addRawUrl(); });
-
-  // ---- edited / final (URL based) ----
-  function addEditedUrl(){
-    var url=$('editUrl').value.trim();
-    if(!url){ var ei=$('editUrl'); ei.focus(); ei.style.borderColor='var(--red)'; setTimeout(function(){ei.style.borderColor=''},900); return; }
-    $('editUrl').value='';
-    if(!configured){ playEdited(url,'Edited cut'); addFeed('edited','<b>Editor</b> added a new cut link (local)',null,true); return; }
-    sb.from('files').insert({kind:'edited',name:'Edited cut',url:url,path:url,size:0}).then(function(r){ if(r.error){console.error(r.error); alert('Could not save link — check it and try again.');} });
-  }
-  $('loadEdit').onclick=addEditedUrl;
-  $('editUrl').addEventListener('keydown',function(e){ if(e.key==='Enter') addEditedUrl(); });
-  function playEdited(url,name,size){
-    $('videoShell').innerHTML=mediaEmbed(url);
-    $('editMeta').textContent=(name||'Edited cut');
-    $('dashPreview').innerHTML=mediaEmbed(url);
-    hasEdited=true; $('statPending').textContent='1';
-  }
-
-  // ---- tags + comments ----
-  var selTags=new Set();
-  $('quickTags').addEventListener('click',function(ev){
-    var c=ev.target.closest('.chip'); if(!c)return; var t=c.dataset.tag;
-    if(selTags.has(t)){selTags.delete(t);c.classList.remove('on')} else {selTags.add(t);c.classList.add('on')}
-  });
-  function renderComment(c,prepend){
-    var el=document.createElement('div');el.className='cmt';
-    var tags=c.tags||[];
-    var tagHtml = tags.length ? '<div class="cmt-tags">'+tags.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div>' : '';
-    el.innerHTML='<div class="av">'+esc((c.author||'K')[0])+'</div><div class="cmt-body"><div class="top"><span class="who">'+esc(c.author||'Kurt')+'</span><span class="when">'+when(c.created_at)+'</span></div>'+(c.body?'<div class="txt">'+esc(c.body)+'</div>':'')+tagHtml+'</div>';
-    var t=$('thread'); if(prepend)t.prepend(el);else t.appendChild(el);
-  }
-  function bumpNotes(){notes++;$('statNotes').textContent=notes}
-
-  $('btnComment').onclick=function(){
-    var txt=$('commentText').value.trim(), tags=Array.from(selTags);
-    if(!txt && !tags.length){var ta=$('commentText');ta.focus();ta.style.borderColor='var(--red)';setTimeout(function(){ta.style.borderColor=''},900);return;}
-    var payload={author:role,body:txt,tags:tags};
-    $('commentText').value=''; selTags.clear();
-    document.querySelectorAll('.chip.on').forEach(function(c){c.classList.remove('on')});
-    if(role==='Kurt' && (tags.length||txt)) setStatus('changes');
-    if(!configured){ renderComment(Object.assign({created_at:new Date().toISOString()},payload),true); bumpNotes(); addFeed('note','<b>'+esc(role)+'</b> left feedback',null,true); return; }
-    sb.from('comments').insert(payload).then(function(r){if(r.error)console.error(r.error)});
-  };
-
-  // ---- status ----
-  function paintStatus(s){
-    var b=$('statusBadge'), t=$('statStatus');
-    if(s==='approved'){b.className='status-badge approved';b.textContent='Approved ✓';t.textContent='Approved';$('statPending').textContent='0';}
-    else if(s==='changes'){b.className='status-badge changes';b.textContent='Changes requested';t.textContent='Changes';}
-    else {b.className='status-badge pending';b.textContent='Pending review';t.textContent='Pending';}
-  }
-  function setStatus(s){ paintStatus(s); if(configured){ sb.from('review_state').update({status:s,updated_at:new Date().toISOString()}).eq('id',1).then(function(r){if(r.error)console.error(r.error)}); } }
-  $('btnApprove').onclick=function(){
-    setStatus('approved');
-    var payload={author:role,body:'Approved — great work, ship it! 🎬',tags:[]};
-    if(!configured){renderComment(Object.assign({created_at:new Date().toISOString()},payload),true);bumpNotes();addFeed('note','<b>'+esc(role)+'</b> approved the final cut',null,true);}
-    else sb.from('comments').insert(payload);
-  };
-  $('btnReject').onclick=function(){ setStatus('changes'); nav('final'); $('commentText').focus(); };
-
-  // ---- load + realtime ----
-  function loadAll(){
-    if(!configured) return;
-    sb.from('files').select('*').order('created_at',{ascending:true}).then(function(r){
-      if(r.error){console.error(r.error);return;}
-      var edited=null;
-      (r.data||[]).forEach(function(f){
-        if(f.kind==='raw'){ gallery.prepend(rawCard(f)); incRaw(); addFeed('raw','<b>'+esc(f.name)+'</b> added to raw footage',f.created_at,false); }
-        else edited=f;
+  function loadComments(){
+    if(!current) return;
+    sb.from('comments').select('*').eq('file_id',current.id).order('created_at',{ascending:true}).then(function(r){
+      var t=$('thread'); t.innerHTML='';
+      (r.data||[]).forEach(function(c){
+        var el=document.createElement('div'); el.className='cmt';
+        el.innerHTML='<div class="av">'+esc((c.author||'K')[0])+'</div><div class="cmt-b"><div class="w">'+esc(c.author||'Kurt')+'<span>'+when(c.created_at)+'</span></div><div class="x">'+esc(c.body)+'</div></div>';
+        t.appendChild(el);
       });
-      if(edited){ playEdited(edited.url,edited.name,edited.size); addFeed('edited','<b>Editor</b> uploaded the final cut',edited.created_at,false); }
+      t.scrollTop=t.scrollHeight;
     });
-    sb.from('comments').select('*').order('created_at',{ascending:false}).then(function(r){
-      if(r.error){console.error(r.error);return;}
-      (r.data||[]).forEach(function(c){renderComment(c,false)});
-      notes=(r.data||[]).length; $('statNotes').textContent=notes;
-      (r.data||[]).slice(0,4).reverse().forEach(function(c){addFeed('note','<b>'+esc(c.author||'Kurt')+'</b> left feedback',c.created_at,true)});
-    });
-    sb.from('review_state').select('*').eq('id',1).single().then(function(r){ if(r.data) paintStatus(r.data.status); });
-
-    sb.channel('rt-files').on('postgres_changes',{event:'INSERT',schema:'public',table:'files'},function(p){
-      var f=p.new;
-      if(f.kind==='raw'){ gallery.prepend(rawCard(f)); incRaw(); addFeed('raw','<b>'+esc(f.name)+'</b> added to raw footage',f.created_at,true); }
-      else { playEdited(f.url,f.name,f.size); addFeed('edited','<b>Editor</b> uploaded the final cut',f.created_at,true); }
-    }).subscribe();
-    sb.channel('rt-comments').on('postgres_changes',{event:'INSERT',schema:'public',table:'comments'},function(p){
-      renderComment(p.new,true); bumpNotes(); addFeed('note','<b>'+esc(p.new.author||'Kurt')+'</b> left feedback',p.new.created_at,true);
-    }).subscribe();
-    sb.channel('rt-review').on('postgres_changes',{event:'UPDATE',schema:'public',table:'review_state'},function(p){ paintStatus(p.new.status); }).subscribe();
   }
-  loadAll();
+
+  function load(){
+    sb.from('files').select('*').order('created_at',{ascending:false}).then(function(r){
+      videos=r.data||[];
+      var keep=current&&videos.find(function(v){return v.id===current.id});
+      if(videos.length) select(keep||videos[0]); else { current=null; renderGrid(); }
+    });
+  }
+
+  $('cSend').onclick=function(){
+    var txt=$('cText').value.trim();
+    if(!txt||!current){ $('cText').focus(); return; }
+    $('cText').value='';
+    sb.from('comments').insert({author:me,body:txt,tags:[],file_id:current.id}).then(loadComments);
+  };
+
+  $('vAdd').onclick=function(){
+    var url=$('vUrl').value.trim(), name=$('vTitle').value.trim()||'New video';
+    if(!url){ $('vUrl').focus(); return; }
+    $('vUrl').value=''; $('vTitle').value='';
+    sb.from('files').insert({kind:'edited',name:name,url:url,path:url,size:0}).then(function(r){ if(r.error) alert('Could not save — check the link.'); else { current=null; load(); } });
+  };
+
+  sb.channel('rt-all')
+    .on('postgres_changes',{event:'*',schema:'public',table:'files'},load)
+    .on('postgres_changes',{event:'INSERT',schema:'public',table:'comments'},loadComments)
+    .subscribe();
+  load();
 })();
 </script>
 </body>
