@@ -6,11 +6,11 @@
 <title>Kurt Studio — Vlog Review Platform</title>
 <style>
   :root{
-    --bg:#070809;--bg-2:#0d0f13;--surface:#121419;--surface-2:#181b22;--surface-3:#1e222b;
-    --border:#23272f;--border-2:#30353f;--text:#eef0f4;--muted:#8b93a3;--faint:#565e6d;
-    --accent:#6d6cf5;--accent-2:#9b8cff;--accent-glow:rgba(109,108,245,.35);
-    --cyan:#22d3ee;--green:#22c55e;--green-dim:rgba(34,197,94,.14);--amber:#f59e0b;--red:#ef4444;
-    --radius:16px;--shadow:0 16px 50px rgba(0,0,0,.55);
+    --bg:#f4f6fa;--bg-2:#ffffff;--surface:#ffffff;--surface-2:#f3f5f9;--surface-3:#e9edf3;
+    --border:#e4e7ee;--border-2:#d2d7e0;--text:#1b1f27;--muted:#5c6470;--faint:#9aa2af;
+    --accent:#6d6cf5;--accent-2:#8b7bf7;--accent-glow:rgba(109,108,245,.26);
+    --cyan:#0891b2;--green:#16a34a;--green-dim:rgba(22,163,74,.12);--amber:#d97706;--red:#ef4444;
+    --radius:16px;--shadow:0 12px 34px rgba(30,41,79,.10);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
@@ -27,7 +27,7 @@
   /* SIDEBAR */
   .sidebar{
     width:248px;flex-shrink:0;position:sticky;top:0;height:100vh;
-    background:linear-gradient(180deg,#0c0e12,#090a0d);
+    background:linear-gradient(180deg,#ffffff,#fafbfd);
     border-right:1px solid var(--border);display:flex;flex-direction:column;padding:22px 16px;
   }
   .brand{display:flex;align-items:center;gap:11px;padding:4px 8px 22px;font-weight:700}
@@ -42,7 +42,7 @@
   }
   .nav a svg{width:19px;height:19px;flex-shrink:0}
   .nav a:hover{background:var(--surface);color:var(--text)}
-  .nav a.active{background:linear-gradient(135deg,rgba(109,108,245,.18),rgba(155,140,255,.08));color:#fff}
+  .nav a.active{background:linear-gradient(135deg,rgba(109,108,245,.13),rgba(139,123,247,.06));color:var(--accent)}
   .nav a.active::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:999px;background:linear-gradient(180deg,var(--accent),var(--accent-2))}
   .nav a .badge{margin-left:auto;background:var(--surface-3);color:var(--muted);font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;min-width:22px;text-align:center}
   .nav a.active .badge{background:var(--accent);color:#fff}
@@ -61,7 +61,7 @@
   .topbar{
     position:sticky;top:0;z-index:20;height:70px;display:flex;align-items:center;justify-content:space-between;
     padding:0 32px;border-bottom:1px solid var(--border);
-    background:rgba(7,8,9,.72);backdrop-filter:blur(14px);
+    background:rgba(255,255,255,.8);backdrop-filter:blur(14px);
   }
   .topbar h1{font-size:20px;font-weight:750;letter-spacing:-.4px}
   .topbar .crumb{font-size:12.5px;color:var(--faint);margin-top:1px}
@@ -81,10 +81,10 @@
   .hero{
     position:relative;overflow:hidden;border-radius:20px;padding:34px 34px;margin-bottom:26px;
     background:
-      radial-gradient(600px 240px at 90% -20%, rgba(109,108,245,.35), transparent 60%),
-      radial-gradient(500px 240px at 10% 120%, rgba(34,211,238,.14), transparent 60%),
-      linear-gradient(135deg,#15131f,#101218);
-    border:1px solid var(--border-2);
+      radial-gradient(600px 240px at 90% -20%, rgba(109,108,245,.20), transparent 60%),
+      radial-gradient(500px 240px at 10% 120%, rgba(34,211,238,.10), transparent 60%),
+      linear-gradient(135deg,#eef0ff,#eaf3ff);
+    border:1px solid var(--border);
   }
   .hero .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--accent-2);background:rgba(109,108,245,.12);border:1px solid rgba(109,108,245,.3);padding:5px 12px;border-radius:999px;font-weight:600}
   .hero h2{font-size:30px;font-weight:800;letter-spacing:-.8px;margin:16px 0 6px}
@@ -191,7 +191,7 @@
   .cmt-body .top{display:flex;align-items:center;gap:8px;margin-bottom:4px}
   .cmt-body .who{font-weight:650;font-size:13px}
   .cmt-body .when{color:var(--faint);font-size:11.5px}
-  .cmt-body .txt{font-size:13.5px;color:#d4d8e0}
+  .cmt-body .txt{font-size:13.5px;color:#3a4049}
   .cmt-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
   .cmt-tags span{font-size:10.5px;padding:3px 8px;border-radius:999px;background:rgba(239,68,68,.12);color:#fca5a5;font-weight:600}
 
@@ -240,18 +240,6 @@
 </head>
 <body>
 
-<div class="lock-screen" id="lockScreen">
-  <div class="lock-card">
-    <div class="lock-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
-    <h1>Kurt Studio</h1>
-    <p>Enter the studio password to continue</p>
-    <input type="password" id="lockInput" placeholder="Password" autocomplete="current-password" />
-    <button class="btn btn-primary" id="lockBtn">Unlock</button>
-    <div class="lock-err" id="lockErr">Incorrect password — try again</div>
-    <div class="lock-foot">Private workspace · authorized access only</div>
-  </div>
-</div>
-
 <div class="app">
 
   <aside class="sidebar" id="sidebar">
@@ -285,10 +273,6 @@
         <button data-role="Kurt" class="on">Kurt (CEO)</button>
         <button data-role="Editor">Editor</button>
       </div>
-      <button class="btn btn-ghost btn-sm" id="lockOut" style="width:100%;justify-content:center;margin-top:10px">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg>
-        Lock / Sign out
-      </button>
     </div>
   </aside>
 
@@ -311,7 +295,7 @@
         <div class="hero">
           <span class="eyebrow">● Private studio</span>
           <h2>Welcome back, Kurt 👋</h2>
-          <p>Send raw footage to your editor, review the finished cut, and sign off — all in one dark, distraction-free workspace.</p>
+          <p>Send raw footage to your editor, review the finished cut, and sign off — all in one clean, distraction-free workspace.</p>
           <div class="hero-actions">
             <button class="btn btn-primary" data-go="raw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Upload Raw</button>
             <button class="btn btn-ghost" data-go="final"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Review Final</button>
@@ -329,7 +313,7 @@
           <div class="card">
             <div class="hd"><h3>Latest Final Cut</h3><button class="btn btn-ghost btn-sm" data-go="final">Open page</button></div>
             <div class="player-shell" id="dashPreview" style="border-radius:0">
-              <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg><div style="font-size:13.5px;color:var(--muted)">No edited cut yet</div></div>
+              <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg><div style="font-size:13.5px;color:#aeb6c4">No edited cut yet</div></div>
             </div>
           </div>
           <div class="card">
@@ -362,7 +346,7 @@
             <div class="player-shell" id="videoShell">
               <div class="ph" id="videoPlaceholder">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-                <div style="font-size:14px;font-weight:600;color:var(--muted)">Finished video goes here</div>
+                <div style="font-size:14px;font-weight:600;color:#aeb6c4">Finished video goes here</div>
                 <div style="font-size:12.5px;margin-top:4px" id="editHint">Waiting for the editor's cut</div>
               </div>
             </div>
@@ -402,31 +386,6 @@
   </div>
 </div>
 
-<script>
-(function(){
-  // Shared-password gate (deterrent, not a vault). Change the password by replacing
-  // the hash below with the SHA-256 of your new password.
-  var PASS_HASH="dcf5895fcb7429122a0cee6841a4fe613a8174449fec34a3b567f089792f5526";
-  var KEY="kv_unlocked";
-  var screen=document.getElementById('lockScreen');
-  var input=document.getElementById('lockInput');
-  var err=document.getElementById('lockErr');
-  function unlock(){screen.classList.add('hidden')}
-  if(localStorage.getItem(KEY)==="1"){ unlock(); }
-  else { setTimeout(function(){input&&input.focus()},100); }
-  function sha(s){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return x.toString(16).padStart(2,'0')}).join('')})}
-  function attempt(){
-    sha(input.value).then(function(h){
-      if(h===PASS_HASH){ localStorage.setItem(KEY,"1"); unlock(); }
-      else { err.classList.add('show'); input.value=''; input.focus(); setTimeout(function(){err.classList.remove('show')},2200); }
-    });
-  }
-  document.getElementById('lockBtn').onclick=attempt;
-  input.addEventListener('keydown',function(e){ if(e.key==='Enter') attempt(); });
-  var out=document.getElementById('lockOut');
-  if(out) out.onclick=function(){ localStorage.removeItem(KEY); location.reload(); };
-})();
-</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
